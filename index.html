@@ -85,6 +85,49 @@ h2{font-size:18px;font-weight:900}
 @media(prefers-reduced-motion:reduce){.refreshbtn svg.spin{animation:none}}
 .stalebanner{margin-top:12px;border:2px solid var(--warn);border-radius:16px;background:var(--surface);
   padding:12px 16px;font-size:15px;font-weight:800;line-height:1.9}
+.hero-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.wabtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;
+  background:#0f7a3d;color:#fff;padding:10px 16px;font-size:14px;font-weight:900;
+  text-decoration:none;min-height:44px}
+.wabtn:hover{background:#0b6532}
+.wabtn:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
+
+/* rain & strong-wind alerts */
+.alertshead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.alertshead .pillbtn{margin-inline-start:auto}
+.alerts{display:grid;gap:8px;margin-top:12px}
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;
+  background:var(--surface);border:1px solid var(--border)}
+.alert .aic{width:42px;height:42px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0}
+.alert.info .aic{background:color-mix(in srgb,var(--rain) 16%,var(--surface));color:var(--rain)}
+.alert.warn .aic{background:color-mix(in srgb,var(--warn) 18%,var(--surface));color:var(--warn)}
+.alert.bad .aic{background:color-mix(in srgb,var(--bad) 16%,var(--surface));color:var(--bad)}
+.alert.calm .aic{background:color-mix(in srgb,var(--good) 16%,var(--surface));color:var(--good)}
+.alert h3{font-size:16px;font-weight:900;line-height:1.5}
+.alert p{font-size:14px;line-height:1.85;color:var(--dim)}
+.alevel{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900;
+  vertical-align:2px;margin-inline-start:6px}
+.alert.info .alevel{background:color-mix(in srgb,var(--rain) 16%,var(--surface));color:var(--rain)}
+.alert.warn .alevel{background:color-mix(in srgb,var(--warn) 20%,var(--surface));color:var(--warn)}
+.alert.bad .alevel{background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad)}
+.alert.calm .alevel{background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good)}
+
+/* hourly rain-probability chart */
+.rainchartcard{margin-top:12px;padding:16px}
+.rc-summary{font-weight:800;line-height:1.8}
+.rainchart{display:flex;gap:6px;margin-top:10px}
+.rc-y{display:flex;flex-direction:column;justify-content:space-between;height:152px;
+  padding:18px 0;font-size:11px;font-weight:800;color:var(--dim);text-align:left;flex-shrink:0}
+.rc-bars{position:relative;flex:1;display:flex;gap:2px;min-width:0}
+.rc-bars::before{content:"";position:absolute;right:0;left:0;top:18px;bottom:18px;
+  background-image:repeating-linear-gradient(to top,var(--border) 0,var(--border) 1px,transparent 1px,transparent 25%)}
+.rc-col{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.rc-pct{height:18px;font-size:10px;font-weight:900;color:var(--rain);line-height:18px;white-space:nowrap}
+.rc-track{height:116px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.rc-bar{width:70%;max-width:18px;border-radius:4px 4px 0 0;background:var(--rain)}
+.rc-hour{height:18px;font-size:10px;font-weight:700;color:var(--dim);line-height:18px;white-space:nowrap}
+.rc-note{margin-top:6px;font-size:12px;line-height:1.9;color:var(--dim)}
 
 /* map */
 section{margin-top:24px}
@@ -265,10 +308,16 @@ footer{margin-top:24px;text-align:center;font-size:12px;line-height:1.9;color:va
           <p class="meta" id="snapshotLine">بيانات مضمّنة داخل الصفحة</p>
           <p class="meta" id="refreshStatus" aria-live="polite"></p>
         </div>
-        <button id="refreshBtn" class="refreshbtn" type="button">
-          <svg id="refreshIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          <span id="refreshLabel">تحديث الطقس الآن</span>
-        </button>
+        <div class="hero-actions">
+          <button id="refreshBtn" class="refreshbtn" type="button">
+            <svg id="refreshIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span id="refreshLabel">تحديث الطقس الآن</span>
+          </button>
+          <a id="waShare" class="wabtn" href="https://wa.me/?text=" target="_blank" rel="noopener noreferrer" aria-label="مشاركة توقعات اليوم عبر واتساب">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.6 6.6 0 0 1-1.7-1.7l.8-1-1-2.3Z" fill="currentColor" stroke="none"/></svg>
+            <span>مشاركة عبر واتساب</span>
+          </a>
+        </div>
       </div>
       <div class="hero-main">
         <span class="bigtemp" dir="ltr" id="curTemp">—°</span>
@@ -284,6 +333,28 @@ footer{margin-top:24px;text-align:center;font-size:12px;line-height:1.9;color:va
       </div>
     </div>
     <p id="staleBanner" class="stalebanner hidden" role="status"></p>
+
+    <section aria-label="تنبيهات المطر والرياح القوية" class="hidden" id="wxAlerts">
+      <div class="alertshead">
+        <h2 id="alertsTitle">تنبيهات المطر والرياح القوية</h2>
+        <button id="notifyBtn" class="pillbtn" type="button">فعّل إشعارات المطر والرياح</button>
+      </div>
+      <p class="sub">نفحص توقعات الـ48 ساعة القادمة في المدينة المختارة: مطر محتمل أو غزير، عواصف رعدية، ورياح قوية أو هبّات شديدة.</p>
+      <div class="alerts" id="alertsList" role="status"></div>
+    </section>
+
+    <section aria-label="احتمال المطر بالساعة" class="hidden" id="wxRainChart">
+      <h2 id="rainChartTitle">احتمال المطر بالساعة</h2>
+      <p class="sub">احتمال هطول المطر في كل ساعة من الساعات الـ24 القادمة، من اليمين (الآن) إلى اليسار.</p>
+      <div class="card rainchartcard">
+        <p class="rc-summary" id="rainChartSummary"></p>
+        <div class="rainchart">
+          <div class="rc-y" aria-hidden="true"><span>100%</span><span>50%</span><span>0</span></div>
+          <div class="rc-bars" id="rainBars" role="img" aria-label="رسم أعمدة احتمال المطر لكل ساعة من الساعات الأربع والعشرين القادمة"></div>
+        </div>
+        <p class="rc-note" id="rainChartNote"></p>
+      </div>
+    </section>
 
     <section aria-label="خريطة الجزائر">
       <h2>خريطة الجزائر — كيف تسير الغيوم والأمطار</h2>
@@ -877,13 +948,16 @@ function smallIcon(kind, color, size){
     cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.6 12 4 4 0 0 0 6 19Z"/>',
     sunrise:'<path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4V2M4.9 6.9 3.5 5.5M19.1 6.9l1.4-1.4M2 22h20M12 9l0-3M9.5 8.5 12 6l2.5 2.5"/>',
     sunset:'<path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4V2M4.9 6.9 3.5 5.5M19.1 6.9l1.4-1.4M2 22h20M12 6v3M9.5 6.5 12 9l2.5-2.5"/>',
-    umbrella:'<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/>'
+    umbrella:'<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/>',
+    bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',
+    alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>'
   };
   return '<span class="wicon" aria-hidden="true"><svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||"")+'</svg></span>';
 }
 
 function setWxVisible(v){
-  ["wxHourly","wxDetails","wxDaily","wxModels"].forEach(function(id){
+  ["wxAlerts","wxRainChart","wxHourly","wxDetails","wxDaily","wxModels"].forEach(function(id){
     $(id).classList.toggle("hidden", !v);
   });
 }
@@ -1062,6 +1136,9 @@ function renderWeather(){
   $("hourlyTitle").textContent = d.hourly.length === d.daily.length*24
     ? "بالساعة — "+d.daily.length+" يوماً كاملة ("+d.hourly.length+" ساعة)"
     : "التوقع بالساعة — "+d.daily.length+" أيام";
+  renderAlerts();
+  renderRainChart();
+  renderShare();
   renderDayChips();
   renderHourly();
   renderDetails();
@@ -1082,6 +1159,281 @@ function renderWeather(){
   }
   updateStaleBanner();
 }
+
+// ---- rain & strong-wind alerts, hourly rain chart, WhatsApp share ----
+// Alerts scan the next 48 forecast hours for the shown place. Rain counts
+// from 40% probability (or 0.3 mm, or a rain/storm code); strong wind from
+// 40 km/h sustained or 60 km/h gusts, using daily gust maxima when the
+// hourly series carries no gusts (the embedded snapshot).
+var TOOL_URL = "https://algerie24h-stack.github.io/meteo-algerie/";
+var currentAlerts = [];
+var notificationsOn = false;
+var alertsNotifiedFor = "";
+
+function upcomingHours(count){
+  if(!weather) return [];
+  var nowIso = algiersIso(new Date());
+  var startIso = weather.current.time > nowIso ? weather.current.time : nowIso;
+  var startHour = startIso.slice(0,13);
+  return weather.hourly.filter(function(h){
+    return h.time.slice(0,13) >= startHour;
+  }).slice(0,count);
+}
+function whenLabel(iso){
+  var nowIso = algiersIso(new Date());
+  var today = nowIso.slice(0,10), date = iso.slice(0,10);
+  if(date === today && iso.slice(0,13) === nowIso.slice(0,13)) return "الآن";
+  var t = hourLabel(iso);
+  if(date === today) return "اليوم على "+t;
+  var d = new Date(today+"T12:00:00Z");
+  d.setUTCDate(d.getUTCDate()+1);
+  if(date === d.toISOString().slice(0,10)) return "غداً على "+t;
+  return fullDateLabel(date)+" على "+t;
+}
+function dayWhenLabel(date){
+  var today = algiersIso(new Date()).slice(0,10);
+  if(date === today) return "اليوم";
+  var d = new Date(today+"T12:00:00Z");
+  d.setUTCDate(d.getUTCDate()+1);
+  if(date === d.toISOString().slice(0,10)) return "غداً";
+  return fullDateLabel(date);
+}
+function isRainyHour(h){
+  return (h.precipProb != null && h.precipProb >= 40)
+    || (h.precip || 0) >= 0.3
+    || (h.code >= 61 && h.code <= 67)
+    || (h.code >= 80 && h.code <= 82)
+    || h.code >= 95;
+}
+function rainAlert(ep){
+  var level, badge, title, advice;
+  if(ep.storm){
+    level = "bad"; badge = "تنبيه قوي";
+    title = "عاصفة رعدية متوقعة في "+place.name;
+    advice = "تجنّب الأماكن المكشوفة والأشجار المنعزلة وقت العاصفة، وانتبه لاحتمال تشكّل السيول في الأماكن المنخفضة.";
+  } else if(ep.heavy){
+    level = "bad"; badge = "تنبيه قوي";
+    title = "مطر غزير متوقع في "+place.name;
+    advice = "انتبه لاحتمال تجمّع المياه في الطرق والأماكن المنخفضة، وخذ حذرك أثناء القيادة.";
+  } else if(ep.maxProb >= 70 || ep.totalMm >= 5){
+    level = "warn"; badge = "تنبيه مطر";
+    title = "مطر متوقع في "+place.name;
+    advice = "خذ معك مظلة أو معطف مطر، وانتبه للطرق الزلقة.";
+  } else {
+    level = "info"; badge = "احتمال مطر";
+    title = "احتمال مطر في "+place.name;
+    advice = "الأفضل أن تأخذ مظلة احتياطاً.";
+  }
+  var detail = "يبدأ "+whenLabel(ep.start)
+    + (ep.end > ep.start ? " ويستمر حتى "+whenLabel(ep.end) : "")
+    + ". احتمال المطر يصل إلى "+Math.round(ep.maxProb)+"%"
+    + (ep.totalMm >= 0.1 ? "، ومجموعه المتوقع نحو "+fmt1(ep.totalMm)+" مم" : "")
+    + ". " + advice;
+  return { level:level, badge:badge, icon:ep.storm ? "alert" : "drop",
+    title:title, detail:detail, start:ep.start };
+}
+function computeAlerts(){
+  var alerts = [];
+  if(!weather) return alerts;
+  var hours = upcomingHours(48);
+  // Rain episodes, tolerating a dry gap of up to 2 entries inside one.
+  var ep = null, gap = 0;
+  function flush(){
+    if(ep && alerts.length < 2) alerts.push(rainAlert(ep));
+    ep = null; gap = 0;
+  }
+  hours.forEach(function(h){
+    if(isRainyHour(h)){
+      if(!ep) ep = { start:h.time, end:h.time, maxProb:0, totalMm:0, storm:false, heavy:false };
+      ep.end = h.time;
+      ep.maxProb = Math.max(ep.maxProb, h.precipProb || 0);
+      ep.totalMm += h.precip || 0;
+      if(h.code >= 95) ep.storm = true;
+      if((h.precip || 0) >= 4 || h.code === 65 || h.code === 82) ep.heavy = true;
+      gap = 0;
+    } else if(ep && ++gap > 2){
+      flush();
+    }
+  });
+  flush();
+  // Strong wind from the hourly series.
+  var firstStrong = null, lastStrong = null, peakWind = 0, peakGust = 0;
+  hours.forEach(function(h){
+    peakWind = Math.max(peakWind, h.wind || 0);
+    peakGust = Math.max(peakGust, h.gust || 0);
+    if((h.wind || 0) >= 40 || (h.gust || 0) >= 60){
+      if(!firstStrong) firstStrong = h.time;
+      lastStrong = h.time;
+    }
+  });
+  // Daily gust maxima cover sources without hourly gusts (next 3 days).
+  var today = algiersIso(new Date()).slice(0,10);
+  var gustDay = null, gustDayMax = 0;
+  weather.daily.forEach(function(day){
+    if(day.date >= today && day.gustMax != null && day.gustMax > gustDayMax){
+      var diff = (new Date(day.date+"T12:00:00Z") - new Date(today+"T12:00:00Z"))/86400000;
+      if(diff <= 2){ gustDayMax = day.gustMax; gustDay = day.date; }
+    }
+  });
+  if(firstStrong || gustDayMax >= 60){
+    var severe = peakWind >= 60 || peakGust >= 80 || gustDayMax >= 80;
+    var detail;
+    if(firstStrong){
+      detail = "تبدأ "+whenLabel(firstStrong)
+        + (lastStrong > firstStrong ? " وتستمر حتى "+whenLabel(lastStrong) : "")
+        + ". سرعة الرياح تصل إلى "+Math.round(peakWind)+" كم/سا"
+        + (peakGust >= 40 ? " وهبّاتها إلى "+Math.round(peakGust)+" كم/سا" : "")
+        + ". ثبّت الأشياء الخفيفة في الخارج، وانتبه أثناء القيادة خاصة قرب الأشجار واللافتات.";
+    } else {
+      detail = dayWhenLabel(gustDay)+" تصل هبّات الرياح إلى "+Math.round(gustDayMax)
+        + " كم/سا في "+place.name
+        + ". ثبّت الأشياء الخفيفة في الخارج، وانتبه أثناء القيادة خاصة قرب الأشجار واللافتات.";
+    }
+    alerts.push({ level:severe ? "bad" : "warn",
+      badge:severe ? "تنبيه قوي" : "تنبيه رياح", icon:"wind",
+      title:"رياح قوية متوقعة في "+place.name, detail:detail,
+      start:firstStrong || (gustDay+"T12:00") });
+  }
+  alerts.sort(function(a,b){ return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  return alerts;
+}
+function renderAlerts(){
+  currentAlerts = computeAlerts();
+  $("alertsTitle").textContent = "تنبيهات المطر والرياح القوية — "+place.name;
+  if(currentAlerts.length){
+    $("alertsList").innerHTML = currentAlerts.map(function(a){
+      return '<div class="alert '+a.level+'">'
+        + '<span class="aic">'+smallIcon(a.icon,"currentColor",22)+'</span>'
+        + '<div><h3>'+esc(a.title)+'<span class="alevel">'+esc(a.badge)+'</span></h3>'
+        + '<p>'+esc(a.detail)+'</p></div></div>';
+    }).join("");
+  } else {
+    var detail = "لا مطر محتمل ولا رياح قوية في الـ48 ساعة القادمة حسب التوقعات الحالية.";
+    var later = upcomingHours(24*7).filter(function(h){
+      return (h.precipProb || 0) >= 40;
+    })[0];
+    if(later){
+      detail += " أقرب احتمال مطر بعد ذلك: "+whenLabel(later.time)
+        + " بنسبة "+Math.round(later.precipProb || 0)+"%.";
+    }
+    $("alertsList").innerHTML = '<div class="alert calm">'
+      + '<span class="aic">'+smallIcon("check","currentColor",22)+'</span>'
+      + '<div><h3>لا تنبيهات في '+esc(place.name)
+      + '<span class="alevel">الوضع هادئ</span></h3>'
+      + '<p>'+esc(detail)+'</p></div></div>';
+  }
+  updateNotifyBtn();
+  maybeNotify();
+}
+function renderRainChart(){
+  var hours = upcomingHours(24);
+  $("rainChartTitle").textContent = "احتمال المطر بالساعة — "+place.name;
+  if(!hours.length){
+    $("rainChartSummary").textContent = "لا توجد بيانات ساعية قادمة لعرضها.";
+    $("rainBars").innerHTML = "";
+    $("rainChartNote").textContent = "";
+    return;
+  }
+  var peak = hours[0], totalMm = 0;
+  hours.forEach(function(h){
+    if((h.precipProb || 0) > (peak.precipProb || 0)) peak = h;
+    totalMm += h.precip || 0;
+  });
+  var peakProb = Math.round(peak.precipProb || 0);
+  $("rainChartSummary").textContent = peakProb === 0
+    ? "لا مطر متوقع في الـ24 ساعة القادمة في "+place.name+"."
+    : "أعلى احتمال للمطر "+peakProb+"% "+whenLabel(peak.time)
+      + (totalMm >= 0.1 ? "، ومجموع المطر المتوقع نحو "+fmt1(totalMm)+" مم." : ".");
+  $("rainBars").setAttribute("aria-label",
+    "رسم أعمدة احتمال المطر لكل ساعة من الساعات الأربع والعشرين القادمة في "
+    + place.name + ". " + $("rainChartSummary").textContent);
+  $("rainBars").innerHTML = hours.map(function(h,i){
+    var prob = Math.max(0, Math.min(100, h.precipProb || 0));
+    var showHour = i === 0 || (i > 1 && Number(h.time.slice(11,13)) % 3 === 0);
+    var showPct = h === peak || (showHour && prob >= 10);
+    var title = whenLabel(h.time)+" — احتمال المطر "+Math.round(prob)+"%"
+      + ((h.precip || 0) > 0 ? "، نحو "+fmt1(h.precip)+" مم" : "");
+    return '<div class="rc-col" title="'+esc(title)+'">'
+      + '<span class="rc-pct">'+(showPct ? Math.round(prob)+"%" : "")+'</span>'
+      + '<span class="rc-track"><span class="rc-bar" style="height:'
+      + Math.max(2, prob*1.16).toFixed(0)+'px;opacity:'
+      + (0.22 + 0.78*prob/100).toFixed(2)+'"></span></span>'
+      + '<span class="rc-hour">'+(showHour ? hourLabel(h.time) : "")+'</span></div>';
+  }).join("");
+  $("rainChartNote").textContent =
+    "كل عمود = ساعة واحدة، وارتفاعه = احتمال هطول المطر فيها. مرّر أو اضغط مطولاً على أي عمود لمعرفة تفاصيله.";
+}
+function renderShare(){
+  var d = weather, today = d.daily[0] || {};
+  var todayIso = algiersIso(new Date()).slice(0,10);
+  var lines = [
+    "طقس "+place.name+" الآن: "+Math.round(d.current.temp)+"°، "+codeLabel(d.current.code)+".",
+    "العظمى "+fmtTemp(today.tmax)+" والصغرى "+fmtTemp(today.tmin)
+      + (today.precipProbMax != null
+        ? "، واحتمال المطر "+(today.date === todayIso ? "اليوم " : "")
+          + Math.round(today.precipProbMax)+"%." : ".")
+  ];
+  if(currentAlerts.length){
+    lines.push("تنبيه: "+currentAlerts[0].title+" — "+currentAlerts[0].detail);
+  }
+  lines.push("التفاصيل ساعة بساعة وخريطة الغيوم والأمطار: "+TOOL_URL);
+  $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+}
+// Browser notifications while the page stays open: opt-in by the button,
+// fired once per distinct top alert when fresh data brings a new one.
+function updateNotifyBtn(){
+  var btn = $("notifyBtn");
+  if(!btn) return;
+  if(!("Notification" in window)){
+    btn.disabled = true;
+    btn.textContent = "إشعارات المتصفح غير متاحة هنا";
+  } else if(Notification.permission === "denied"){
+    btn.disabled = true;
+    btn.textContent = "الإشعارات محظورة في المتصفح";
+  } else {
+    btn.disabled = false;
+    btn.textContent = notificationsOn && Notification.permission === "granted"
+      ? "إشعارات المطر والرياح مفعّلة"
+      : "فعّل إشعارات المطر والرياح";
+  }
+}
+function showNotification(title, body){
+  try{
+    new Notification(title, { body:body, tag:"meteo-algerie-alert", lang:"ar", dir:"rtl" });
+  }catch(e){}
+}
+function maybeNotify(){
+  if(!notificationsOn || !("Notification" in window)
+      || Notification.permission !== "granted" || !currentAlerts.length) return;
+  var top = currentAlerts[0];
+  var signature = place.name+"|"+top.title+"|"+top.start;
+  if(signature === alertsNotifiedFor) return;
+  alertsNotifiedFor = signature;
+  showNotification(top.title, top.detail);
+}
+$("notifyBtn").addEventListener("click", function(){
+  if(!("Notification" in window)) return;
+  var settled = false;
+  function done(permission){
+    if(settled) return;
+    settled = true;
+    notificationsOn = permission === "granted";
+    updateNotifyBtn();
+    if(notificationsOn){
+      if(currentAlerts.length){
+        alertsNotifiedFor = "";
+        maybeNotify();
+      } else {
+        showNotification("تنبيهات الطقس مفعّلة",
+          "ستصلك تنبيهات المطر والرياح القوية في "+place.name+" ما دامت الصفحة مفتوحة.");
+      }
+    }
+  }
+  try{
+    var result = Notification.requestPermission(done);
+    if(result && result.then) result.then(done);
+  }catch(e){ done(Notification.permission); }
+});
 
 function renderDayChips(){
   $("dayChips").innerHTML = weather.daily.map(function(day,i){

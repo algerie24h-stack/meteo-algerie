@@ -1,0 +1,46 @@
+name: Update weather data
+
+on:
+  schedule:
+    # Every 30 minutes (UTC)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "update_weather.py"
+      - ".github/workflows/update-weather.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-weather
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch fresh weather data from Open-Meteo
+        run: python3 update_weather.py
+
+      - name: Commit updated weather.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather.json
+          if git diff --cached --quiet; then
+            echo "weather.json unchanged; nothing to commit."
+          else
+            git commit -m "Update weather data $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi

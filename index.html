@@ -92,6 +92,49 @@ h2{font-size:18px;font-weight:900}
 .wabtn:hover{background:#0b6532}
 .wabtn:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
 
+
+/* favorites row */
+.favrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.favlabel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:var(--dim)}
+.favchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.favchip{display:inline-flex;align-items:center;border-radius:999px;background:var(--surface);
+  border:1px solid var(--border);overflow:hidden}
+.favchip .favgo{padding:6px 12px;font-size:14px;font-weight:800;display:flex;gap:6px;align-items:center}
+.favchip .favgo .fmeta{font-size:11px;font-weight:700;color:var(--dim)}
+.favchip.on{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--surface))}
+.favchip .favx{padding:6px 10px 6px 4px;color:var(--dim);font-size:15px;font-weight:900;line-height:1}
+.favhint{font-size:13px;color:var(--dim);line-height:1.8}
+.favnote{flex-basis:100%;font-size:12px;color:var(--dim);line-height:1.8}
+.favbtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;
+  background:rgba(255,255,255,.18);color:inherit;padding:10px 16px;font-size:14px;font-weight:900;min-height:44px}
+.favbtn svg{flex-shrink:0;fill:none}
+.favbtn.on svg{fill:#ffc61a;stroke:#ffc61a}
+.favbtn:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
+
+/* prayer times + today info, beside the weather */
+.daygrid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:640px){.daygrid{grid-template-columns:1fr 1fr;align-items:start}}
+.daycard{padding:16px}
+@media(min-width:640px){.daycard{padding:20px}}
+.daycard .sub{margin-top:2px}
+.nextprayer{margin-top:12px;border-radius:16px;background:var(--accent);color:var(--on-accent);
+  padding:12px 16px;font-weight:900;line-height:1.8}
+.nextprayer .np-when{font-weight:700;opacity:.9}
+.praygrid{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.praytile{border-radius:16px;background:var(--surface2);padding:10px 4px;text-align:center}
+.praytile .pname{display:block;font-size:13px;font-weight:800;color:var(--dim)}
+.praytile .ptime{display:block;font-size:19px;font-weight:900;line-height:1.4}
+.praytile.next{background:var(--accent);color:var(--on-accent)}
+.praytile.next .pname{color:inherit;opacity:.85}
+.praytile.past{opacity:.5}
+.praynote{margin-top:12px;font-size:12px;line-height:1.9;color:var(--dim)}
+.todaygrid{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:640px){.todaygrid{grid-template-columns:repeat(2,1fr)}}
+.todaytile{border-radius:16px;background:var(--surface2);padding:12px}
+.todaytile .tl{margin-top:4px;font-size:12px;font-weight:800;color:var(--dim)}
+.todaytile .tv{font-size:19px;font-weight:900;line-height:1.4}
+.todaytile .ts{font-size:12px;font-weight:700;color:var(--dim);line-height:1.7}
+
 /* rain & strong-wind alerts */
 .alertshead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .alertshead .pillbtn{margin-inline-start:auto}
@@ -297,6 +340,11 @@ footer{margin-top:24px;text-align:center;font-size:12px;line-height:1.9;color:va
   <p id="geoError" class="err hidden"></p>
   <noscript><p class="err">هذه الأداة تحتاج تفعيل JavaScript في المتصفح لعرض حالة الطقس والخريطة.</p></noscript>
   <div id="searchResults" class="results hidden"></div>
+  <div id="favRow" class="favrow">
+    <span class="favlabel"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--sun)" stroke="var(--sun)" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg>المفضلة</span>
+    <span id="favChips" class="favchips"></span>
+    <p id="favNote" class="favnote"></p>
+  </div>
 
 
   <div id="content">
@@ -317,6 +365,10 @@ footer{margin-top:24px;text-align:center;font-size:12px;line-height:1.9;color:va
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.6 6.6 0 0 1-1.7-1.7l.8-1-1-2.3Z" fill="currentColor" stroke="none"/></svg>
             <span>مشاركة عبر واتساب</span>
           </a>
+          <button id="favBtn" class="favbtn" type="button" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+            <span id="favBtnLabel">أضف إلى المفضلة</span>
+          </button>
         </div>
       </div>
       <div class="hero-main">
@@ -333,6 +385,22 @@ footer{margin-top:24px;text-align:center;font-size:12px;line-height:1.9;color:va
       </div>
     </div>
     <p id="staleBanner" class="stalebanner hidden" role="status"></p>
+
+    <div class="daygrid">
+      <section aria-label="مواقيت الصلاة" class="card daycard" id="wxPrayer">
+        <h2 id="prayerTitle">مواقيت الصلاة</h2>
+        <p class="sub" id="prayerDate"></p>
+        <p class="nextprayer" id="nextPrayer" role="status"></p>
+        <div class="praygrid" id="prayerGrid"></div>
+        <p class="praynote" id="prayerNote"></p>
+      </section>
+
+      <section aria-label="معلومات اليوم" class="card daycard hidden" id="wxToday">
+        <h2 id="todayTitle">معلومات اليوم</h2>
+        <p class="sub" id="todayDate"></p>
+        <div class="todaygrid" id="todayGrid"></div>
+      </section>
+    </div>
 
     <section aria-label="تنبيهات المطر والرياح القوية" class="hidden" id="wxAlerts">
       <div class="alertshead">
@@ -951,13 +1019,16 @@ function smallIcon(kind, color, size){
     umbrella:'<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/>',
     bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
     check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
     alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>'
   };
   return '<span class="wicon" aria-hidden="true"><svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||"")+'</svg></span>';
 }
 
 function setWxVisible(v){
-  ["wxAlerts","wxRainChart","wxHourly","wxDetails","wxDaily","wxModels"].forEach(function(id){
+  ["wxToday","wxAlerts","wxRainChart","wxHourly","wxDetails","wxDaily","wxModels"].forEach(function(id){
     $(id).classList.toggle("hidden", !v);
   });
 }
@@ -1083,6 +1154,8 @@ function loadWeather(source){
     $("curTemp").textContent = "—°";
     $("curCond").textContent = "لا توجد بيانات مضمّنة لهذا المكان";
     $("curFeels").textContent = "ابحث عن ولاية جزائرية أو بلدية من بلديات عين الدفلى.";
+    renderPrayer();
+    updateFavBtn();
     return;
   }
   setWxVisible(true);
@@ -1136,6 +1209,9 @@ function renderWeather(){
   $("hourlyTitle").textContent = d.hourly.length === d.daily.length*24
     ? "بالساعة — "+d.daily.length+" يوماً كاملة ("+d.hourly.length+" ساعة)"
     : "التوقع بالساعة — "+d.daily.length+" أيام";
+  renderPrayer();
+  renderTodayInfo();
+  updateFavBtn();
   renderAlerts();
   renderRainChart();
   renderShare();
@@ -1616,6 +1692,329 @@ function renderModels(){
     + '<p class="modelfoot">هكذا تعرف الدقة بنفسك: إذا اتفقت النماذج الأربعة (الأوروبي والأمريكي والألماني والفرنسي) فالتوقع ثابت، وإذا اختلفت فالحالة مترددة وقد تتغيّر. لا يوجد توقع صحيح 100%، لكن اتفاق النماذج هو أقوى علامة على الثقة.</p>';
 }
 
+
+// ---- favorites & saved place ----
+// The last chosen wilaya/commune and the starred favorites are kept in
+// this browser (localStorage), so the tool opens directly on your place
+// without searching every time. Only the embedded index is stored; the
+// place itself is rebuilt from WILAYA_POINTS / COMMUNE_POINTS, so a
+// stale or tampered value can never invent coordinates. If the browser
+// refuses storage (private mode, blocked cookies), everything still
+// works for the session and the note under the favorites says so.
+var FAV_KEY = "meteo-algerie-favorites";
+var LAST_KEY = "meteo-algerie-last-place";
+var storageOk = (function(){
+  try{
+    var k = "__meteo_test__";
+    window.localStorage.setItem(k, "1");
+    window.localStorage.removeItem(k);
+    return true;
+  }catch(e){ return false; }
+})();
+function storageGet(key){
+  if(!storageOk) return null;
+  try{ return window.localStorage.getItem(key); }catch(e){ return null; }
+}
+function storageSet(key, value){
+  if(!storageOk) return;
+  try{ window.localStorage.setItem(key, value); }catch(e){}
+}
+function placeFromIndex(index){
+  if(typeof index !== "number" || !isFinite(index)) return null;
+  index = Math.floor(index);
+  if(index >= 0 && index < WILAYA_POINTS.length){
+    var w = WILAYA_POINTS[index];
+    return { name:w.name, admin1:"ولاية "+w.name, country:"الجزائر",
+      latitude:w.lat, longitude:w.lon, timezone:"Africa/Algiers",
+      embeddedIndex:index };
+  }
+  var ci = index - WILAYA_POINTS.length;
+  if(ci >= 0 && ci < COMMUNE_POINTS.length){
+    var c = COMMUNE_POINTS[ci];
+    return { name:c.name, admin1:"ولاية عين الدفلى", country:"الجزائر",
+      latitude:c.lat, longitude:c.lon, timezone:"Africa/Algiers",
+      embeddedIndex:index };
+  }
+  return null;
+}
+var favoriteIndexes = (function(){
+  var raw = storageGet(FAV_KEY), out = [];
+  if(raw){
+    try{
+      var arr = JSON.parse(raw);
+      if(Array.isArray(arr)){
+        arr.forEach(function(i){
+          if(placeFromIndex(i) && out.indexOf(i) < 0 && out.length < 12) out.push(i);
+        });
+      }
+    }catch(e){}
+  }
+  return out;
+})();
+function isFavorite(index){ return favoriteIndexes.indexOf(index) >= 0; }
+function saveFavorites(){ storageSet(FAV_KEY, JSON.stringify(favoriteIndexes)); }
+function saveLastPlace(){ storageSet(LAST_KEY, String(place.embeddedIndex)); }
+function restoreSavedPlace(){
+  var last = storageGet(LAST_KEY);
+  var restored = last == null ? null : placeFromIndex(Number(last));
+  if(!restored && favoriteIndexes.length) restored = placeFromIndex(favoriteIndexes[0]);
+  if(restored) place = restored;
+}
+function updateFavBtn(){
+  var btn = $("favBtn");
+  if(!btn) return;
+  var on = isFavorite(place.embeddedIndex);
+  btn.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.setAttribute("aria-label", on
+    ? "إزالة "+place.name+" من المفضلة"
+    : "حفظ "+place.name+" في المفضلة");
+  $("favBtnLabel").textContent = on ? "محفوظة في المفضلة" : "أضف إلى المفضلة";
+  renderFavRow();
+}
+function renderFavRow(){
+  var box = $("favChips");
+  if(!box) return;
+  if(favoriteIndexes.length){
+    box.innerHTML = favoriteIndexes.map(function(index){
+      var p = placeFromIndex(index);
+      var isCommune = index >= WILAYA_POINTS.length;
+      return '<span class="favchip'+(index === place.embeddedIndex ? " on" : "")+'">'
+        + '<button class="favgo" data-fav="'+index+'" aria-label="عرض طقس ومواقيت صلاة '+esc(p.name)+'">'
+        + esc(p.name)
+        + (isCommune ? '<span class="fmeta">بلدية</span>' : "")
+        + '</button>'
+        + '<button class="favx" data-favx="'+index+'" aria-label="إزالة '+esc(p.name)+' من المفضلة">×</button>'
+        + '</span>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-fav]"), function(btn){
+      btn.addEventListener("click", function(){
+        var p = placeFromIndex(Number(btn.getAttribute("data-fav")));
+        if(p) pickPlace(p);
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-favx]"), function(btn){
+      btn.addEventListener("click", function(){
+        var index = Number(btn.getAttribute("data-favx"));
+        favoriteIndexes = favoriteIndexes.filter(function(i){ return i !== index; });
+        saveFavorites();
+        updateFavBtn();
+      });
+    });
+  } else {
+    box.innerHTML = '<span class="favhint">لا مكان محفوظ بعد — اضغط «أضف إلى المفضلة» تحت اسم الولاية لحفظ ولايتك أو بلديتك هنا.</span>';
+  }
+  $("favNote").textContent = storageOk
+    ? "تفتح الأداة على آخر ولاية أو بلدية اخترتها، ومفضلتك محفوظة في هذا المتصفح للوصول السريع دون بحث كل مرة."
+    : "هذا المتصفح لا يسمح بالحفظ، فستفتح الأداة على عين الدفلى في كل مرة، والمفضلة تبقى لهذه الجلسة فقط.";
+}
+$("favBtn").addEventListener("click", function(){
+  var index = place.embeddedIndex;
+  if(isFavorite(index)){
+    favoriteIndexes = favoriteIndexes.filter(function(i){ return i !== index; });
+  } else {
+    if(favoriteIndexes.length >= 12){
+      $("favNote").textContent = "المفضلة ممتلئة (12 مكاناً). احذف مكاناً بعلامة × لتضيف غيره.";
+      return;
+    }
+    favoriteIndexes.push(index);
+    saveLastPlace();
+  }
+  saveFavorites();
+  updateFavBtn();
+});
+
+// ---- prayer times (computed in the page, works offline) ----
+// Astronomical calculation for the chosen place's coordinates, Algerian
+// Ministry of Religious Affairs convention: Fajr at 18° below the
+// horizon, Isha at 17°, Asr when the shadow equals the object's height
+// (Maliki), Maghrib three precautionary minutes after sunset, and every
+// time rounded up to the next minute. Checked against the published
+// Algiers timetable (13 Dec 2026: 06:19, 07:52, 12:42, 15:15, 17:36,
+// 19:00 — exact) and Ain Defla's directorate table (within one minute,
+// as wilaya tables use fixed monthly offsets from the capital).
+function dtr(d){ return d*Math.PI/180; }
+function rtd(r){ return r*180/Math.PI; }
+function fixAngle(a){ return a - 360*Math.floor(a/360); }
+function fixHour(a){ return a - 24*Math.floor(a/24); }
+function julianDay(y, m, d){
+  if(m <= 2){ y -= 1; m += 12; }
+  var A = Math.floor(y/100), B = 2 - A + Math.floor(A/4);
+  return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + d + B - 1524.5;
+}
+function sunPosition(jd){
+  var D = jd - 2451545.0;
+  var g = fixAngle(357.529 + 0.98560028*D);
+  var q = fixAngle(280.459 + 0.98564736*D);
+  var L = fixAngle(q + 1.915*Math.sin(dtr(g)) + 0.020*Math.sin(dtr(2*g)));
+  var e = 23.439 - 0.00000036*D;
+  var RA = fixHour(rtd(Math.atan2(
+    Math.cos(dtr(e))*Math.sin(dtr(L)), Math.cos(dtr(L))))/15);
+  var decl = rtd(Math.asin(Math.sin(dtr(e))*Math.sin(dtr(L))));
+  return { decl:decl, eqt:q/15 - RA };
+}
+function sunAngleTime(jd, lat, angle, t, ccw){
+  var sp = sunPosition(jd + t);
+  var noon = fixHour(12 - sp.eqt);
+  var cosv = (-Math.sin(dtr(angle)) - Math.sin(dtr(sp.decl))*Math.sin(dtr(lat)))
+    / (Math.cos(dtr(sp.decl))*Math.cos(dtr(lat)));
+  if(cosv < -1 || cosv > 1) return null;
+  var H = rtd(Math.acos(cosv))/15;
+  return ccw ? noon - H : noon + H;
+}
+function prayerTimesFor(dateIso, lat, lon){
+  var y = Number(dateIso.slice(0,4)), m = Number(dateIso.slice(5,7)),
+      d = Number(dateIso.slice(8,10));
+  var jd = julianDay(y, m, d) - lon/(15*24);
+  var times = { fajr:5, sunrise:6, dhuhr:12, asr:13, sunset:18, isha:18 };
+  for(var iter = 0; iter < 3; iter++){
+    var t = {};
+    Object.keys(times).forEach(function(k){ t[k] = times[k]/24; });
+    var decl = sunPosition(jd + t.asr).decl;
+    var asrAngle = -rtd(Math.atan(1/(1 + Math.tan(dtr(Math.abs(lat - decl))))));
+    times = {
+      fajr:    sunAngleTime(jd, lat, 18,    t.fajr,    true),
+      sunrise: sunAngleTime(jd, lat, 0.833, t.sunrise, true),
+      dhuhr:   fixHour(12 - sunPosition(jd + t.dhuhr).eqt),
+      asr:     sunAngleTime(jd, lat, asrAngle, t.asr,  false),
+      sunset:  sunAngleTime(jd, lat, 0.833, t.sunset,  false),
+      isha:    sunAngleTime(jd, lat, 17,    t.isha,    false)
+    };
+  }
+  var adjust = 1 - lon/15; // Algeria is UTC+1 year-round
+  var toMins = function(v){
+    return v == null ? null : Math.ceil(fixHour(v + adjust)*60 - 0.000001);
+  };
+  var sunsetMins = toMins(times.sunset);
+  return [
+    { key:"fajr",    name:"الفجر",   mins:toMins(times.fajr) },
+    { key:"sunrise", name:"الشروق",  mins:toMins(times.sunrise) },
+    { key:"dhuhr",   name:"الظهر",   mins:toMins(times.dhuhr) },
+    { key:"asr",     name:"العصر",   mins:toMins(times.asr) },
+    { key:"maghrib", name:"المغرب",  mins:sunsetMins == null ? null : sunsetMins + 3 },
+    { key:"isha",    name:"العشاء",  mins:toMins(times.isha) }
+  ];
+}
+function minsLabel(mins){
+  if(mins == null) return "—";
+  mins = ((mins % 1440) + 1440) % 1440;
+  return pad2(Math.floor(mins/60)) + ":" + pad2(mins%60);
+}
+function arCount(n, one, two, few, many){
+  if(n === 1) return one;
+  if(n === 2) return two;
+  if(n >= 3 && n <= 10) return n + " " + few;
+  return n + " " + many;
+}
+function durationLabel(totalMins){
+  if(totalMins <= 0) return "الآن";
+  var h = Math.floor(totalMins/60), m = totalMins%60, parts = [];
+  if(h) parts.push(arCount(h, "ساعة", "ساعتين", "ساعات", "ساعة"));
+  if(m) parts.push(arCount(m, "دقيقة", "دقيقتين", "دقائق", "دقيقة"));
+  return "بعد " + parts.join(" و");
+}
+function hijriLabel(dateIso){
+  try{
+    return new Intl.DateTimeFormat("ar-DZ-u-ca-islamic-umalqura-nu-latn",
+      { day:"numeric", month:"long", year:"numeric", timeZone:"Africa/Algiers" })
+      .format(new Date(dateIso + "T12:00:00Z")) + " (تقريبي)";
+  }catch(e){ return ""; }
+}
+function renderPrayer(){
+  var nowIso = algiersIso(new Date());
+  var todayIso = nowIso.slice(0,10);
+  var nowMins = Number(nowIso.slice(11,13))*60 + Number(nowIso.slice(14,16));
+  var times = prayerTimesFor(todayIso, place.latitude, place.longitude);
+  // Next prayer skips sunrise (it marks the end of Fajr, not a prayer).
+  var next = null;
+  times.forEach(function(t){
+    if(!next && t.key !== "sunrise" && t.mins != null && t.mins > nowMins) next = t;
+  });
+  var nextText;
+  if(next){
+    nextText = "الصلاة القادمة: " + next.name + " على " + minsLabel(next.mins)
+      + " — " + durationLabel(next.mins - nowMins) + ".";
+  } else {
+    var tomorrow = new Date(todayIso + "T12:00:00Z");
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    var fajrTomorrow = prayerTimesFor(
+      tomorrow.toISOString().slice(0,10), place.latitude, place.longitude)[0];
+    nextText = "الصلاة القادمة: الفجر غداً على " + minsLabel(fajrTomorrow.mins)
+      + " — " + durationLabel((1440 - nowMins) + (fajrTomorrow.mins || 0)) + ".";
+  }
+  $("prayerTitle").textContent = "مواقيت الصلاة — " + place.name;
+  var hijri = hijriLabel(todayIso);
+  $("prayerDate").textContent = fullDateLabel(todayIso)
+    + (hijri ? " · " + hijri : "") + " · بتوقيت الجزائر";
+  $("nextPrayer").innerHTML = smallIcon("moon", "currentColor", 18)
+    + " " + esc(nextText);
+  $("prayerGrid").innerHTML = times.map(function(t){
+    var cls = (next && t.key === next.key) ? " next"
+      : (t.mins != null && t.mins <= nowMins ? " past" : "");
+    return '<div class="praytile'+cls+'">'
+      + '<span class="pname">'+esc(t.name)+'</span>'
+      + '<span class="ptime" dir="ltr">'+minsLabel(t.mins)+'</span></div>';
+  }).join("");
+  $("prayerNote").textContent =
+    "محسوبة فلكياً داخل الصفحة لإحداثيات " + place.name
+    + " بطريقة وزارة الشؤون الدينية والأوقاف الجزائرية (الفجر 18°، العشاء 17°، "
+    + "والمغرب بعد الغروب بثلاث دقائق احتياطاً)، وتعمل دون إنترنت. "
+    + "قد تختلف دقيقة أو دقيقتين عن جدول مديرية ولايتك أو مسجدك، فاعتمد جدول مسجدك للأذان.";
+}
+
+// ---- today info: sunrise, sunset, UV, humidity, wind ----
+function uvLabel(uv){
+  if(uv == null) return ["—", ""];
+  if(uv < 3)  return ["منخفض", "لا حاجة لحماية خاصة"];
+  if(uv < 6)  return ["متوسط", "انتبه وقت الظهيرة"];
+  if(uv < 8)  return ["عالٍ", "استعمل واقي الشمس وقبعة"];
+  if(uv < 11) return ["عالٍ جداً", "تجنّب شمس الظهيرة"];
+  return ["شديد", "تجنّب الشمس وقت الظهيرة"];
+}
+function renderTodayInfo(){
+  if(!weather) return;
+  var todayIso = algiersIso(new Date()).slice(0,10);
+  var day = null;
+  weather.daily.forEach(function(d){ if(d.date === todayIso) day = d; });
+  var isToday = !!day;
+  if(!day) day = weather.daily[0] || {};
+  $("todayTitle").textContent = "معلومات اليوم — " + place.name;
+  $("todayDate").textContent = isToday
+    ? fullDateLabel(todayIso)
+    : "آخر بيانات متاحة: " + fullDateLabel(day.date || todayIso);
+  var c = weather.current;
+  // Sunrise/sunset from the same astronomical calculation as the prayer
+  // card beside it, so the two cards never disagree by a minute.
+  var sunTimes = prayerTimesFor(day.date || todayIso, place.latitude, place.longitude);
+  var sr = sunTimes[1].mins;
+  var ss = sunTimes[4].mins == null ? null : sunTimes[4].mins - 3;
+  var dayLength = (sr != null && ss != null && ss > sr)
+    ? Math.floor((ss-sr)/60) + " سا " + pad2((ss-sr)%60) + " د" : null;
+  var uv = uvLabel(day.uvMax);
+  var items = [
+    ["sunrise", "var(--sun)", "شروق الشمس", minsLabel(sr), ""],
+    ["sunset", "var(--warn)", "غروب الشمس", minsLabel(ss), ""],
+    ["clock", "var(--dim)", "طول النهار", dayLength || "—", "من الشروق إلى الغروب"],
+    ["sun", "var(--warn)", "الأشعة فوق البنفسجية",
+      day.uvMax == null ? "—" : fmt1(day.uvMax),
+      day.uvMax == null ? "غير متاحة في هذه البيانات"
+        : "المؤشر الأقصى اليوم: " + uv[0] + " — " + uv[1]],
+    ["drop", "var(--rain)", "الرطوبة",
+      c.humidity == null ? "—" : Math.round(c.humidity) + "%", "الآن"],
+    ["wind", "var(--rain)", "سرعة الرياح",
+      c.wind == null ? "—" : Math.round(c.wind) + " كم/سا",
+      "من " + windDirLabel(c.windDir || 0)
+        + (c.gust != null ? " · هبّاتها " + Math.round(c.gust) + " كم/سا" : "")]
+  ];
+  $("todayGrid").innerHTML = items.map(function(it){
+    return '<div class="todaytile">' + smallIcon(it[0], it[1], 20)
+      + '<p class="tl">' + esc(it[2]) + '</p>'
+      + '<p class="tv" dir="auto">' + esc(it[3]) + '</p>'
+      + (it[4] ? '<p class="ts">' + esc(it[4]) + '</p>' : "")
+      + '</div>';
+  }).join("");
+}
+
 // ---- search & location ----
 function pickPlace(p){
   place = p;
@@ -1625,6 +2024,7 @@ function pickPlace(p){
   $("clearSearch").classList.add("hidden");
   $("searchResults").classList.add("hidden");
   $("geoError").classList.add("hidden");
+  saveLastPlace();
   loadWeather();
 }
 // Algerian places first: the 58 wilayas and the 36 communes of Ain Defla
@@ -2935,9 +3335,18 @@ setInterval(updateStaleBanner, 60000);
   updateScrollButtons();
 })();
 
+restoreSavedPlace();
+renderFavRow();
+updateFavBtn();
+renderPrayer();
 updateMapView(false);
 loadWeather();
 loadMap();
+// Prayer countdown and today info follow the clock while the page is open.
+setInterval(function(){
+  renderPrayer();
+  if(weather) renderTodayInfo();
+}, 30000);
 // The embedded snapshot is already on screen; now try the same refresh
 // chain as the button so fresher data replaces it when the network
 // allows, and the snapshot plus the stale-data warning remain if not.

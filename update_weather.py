@@ -129,12 +129,12 @@ def sun_minutes(iso_local):
 
 
 def fetch_json(url):
-    """GET JSON with up to 3 retries on 429/5xx/network errors."""
+    """GET JSON with up to 6 retries on 429/5xx/network errors."""
     last_error = None
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(request, timeout=45) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_error = exc
@@ -143,9 +143,9 @@ def fetch_json(url):
         except (OSError, json.JSONDecodeError) as exc:
             # URLError, TimeoutError, connection resets, TLS errors, bad JSON
             last_error = exc
-        if attempt < 2:
-            time.sleep(2 * (attempt + 1) ** 2)
-    raise UpdateError(f"Open-Meteo request failed after 3 attempts: {last_error}")
+        if attempt < 5:
+            time.sleep(min(60, 5 * (attempt + 1) ** 2))
+    raise UpdateError(f"Open-Meteo request failed after 6 attempts: {last_error}")
 
 
 def fetch_locations(coords, params, batch_size):
